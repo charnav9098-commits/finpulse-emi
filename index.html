@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPulse — Modern EMI & Loan Calculator</title>
+  <meta name="description" content="Calculate monthly loan EMI, simulate prepayments, visualize principal vs interest charts, and export yearly or monthly amortization schedules." />
+  <meta property="og:title" content="FinPulse — Modern EMI & Loan Calculator" />
+  <meta property="og:description" content="Interactive EMI calculator with prepayment savings simulator, charts, and CSV amortization export." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M6 16L10 11.5L13 14L18 8' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 15L11 11L13.5 13.5L16.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">FinPulse EMI</h1>
+          <p class="brand-subtitle">Smart Loan, Prepayment & Amortization Planner</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="currency-switch" role="group" aria-label="Currency selector">
+          <button type="button" class="currency-btn active" data-currency="INR" data-symbol="₹" data-locale="en-IN">₹ INR</button>
+          <button type="button" class="currency-btn" data-currency="USD" data-symbol="$" data-locale="en-US">$ USD</button>
+          <button type="button" class="currency-btn" data-currency="EUR" data-symbol="€" data-locale="en-IE">€ EUR</button>
+        </div>
+        <button type="button" id="shareBtn" class="secondary-btn compact-btn" title="Copy shareable link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="shareBtnText">Share</span>
+        </button>
+        <button type="button" id="printBtn" class="icon-btn" aria-label="Print or save as PDF" title="Print / Save PDF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Loan Presets -->
+    <section class="preset-bar" aria-label="Loan type presets">
+      <button type="button" class="preset-pill active" data-preset="home">
+        <span class="preset-icon">🏠</span> Home Loan
+      </button>
+      <button type="button" class="preset-pill" data-preset="car">
+        <span class="preset-icon">🚗</span> Car Loan
+      </button>
+      <button type="button" class="preset-pill" data-preset="personal">
+        <span class="preset-icon">💳</span> Personal Loan
+      </button>
+      <button type="button" class="preset-pill" data-preset="education">
+        <span class="preset-icon">🎓</span> Education Loan
+      </button>
+    </section>
+
+    <!-- Main Calculator Grid -->
+    <main class="calculator-grid">
+      <!-- Left Column: Inputs -->
+      <section class="card input-card" aria-label="Loan parameters">
+        <div class="card-header">
+          <h2>Loan Details</h2>
+          <button type="button" id="resetBtn" class="text-btn">Reset</button>
+        </div>
+
+        <!-- Loan Amount -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="amountInput">Loan Amount</label>
+            <div class="input-box">
+              <span class="prefix" id="amountPrefix">₹</span>
+              <input type="number" id="amountInput" min="10000" max="100000000" step="10000" value="3500000" />
+            </div>
+          </div>
+          <input type="range" id="amountSlider" min="50000" max="50000000" step="50000" value="3500000" aria-label="Loan amount slider" />
+          <div class="range-labels">
+            <span id="amountMinLabel">₹50K</span>
+            <span class="hint-text" id="amountWords">35.00 Lakhs</span>
+            <span id="amountMaxLabel">₹5 Cr</span>
+          </div>
+        </div>
+
+        <!-- Interest Rate -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="rateInput">Interest Rate (p.a.)</label>
+            <div class="input-box input-box-sm">
+              <input type="number" id="rateInput" min="0" max="30" step="0.05" value="8.5" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <input type="range" id="rateSlider" min="1" max="24" step="0.05" value="8.5" aria-label="Interest rate slider" />
+          <div class="range-labels">
+            <span>1%</span>
+            <span class="hint-text">Fixed / Reducing Balance</span>
+            <span>24%</span>
+          </div>
+        </div>
+
+        <!-- Loan Tenure -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="tenureInput">Loan Tenure</label>
+            <div class="tenure-controls">
+              <div class="input-box input-box-sm">
+                <input type="number" id="tenureInput" min="1" max="360" step="1" value="20" />
+              </div>
+              <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                <button type="button" class="unit-btn active" data-unit="years">Yr</button>
+                <button type="button" class="unit-btn" data-unit="months">Mo</button>
+              </div>
+            </div>
+          </div>
+          <input type="range" id="tenureSlider" min="1" max="30" step="1" value="20" aria-label="Loan tenure slider" />
+          <div class="range-labels">
+            <span id="tenureMinLabel">1 Yr</span>
+            <span class="hint-text" id="tenureTotalMonths">240 Months</span>
+            <span id="tenureMaxLabel">30 Yrs</span>
+          </div>
+        </div>
+
+        <!-- Prepayment / Extra Payment Accordion -->
+        <div class="prepay-box">
+          <div class="prepay-header">
+            <div>
+              <h3>Smart Prepayment Simulator</h3>
+              <p>See how extra payments cut interest & tenure</p>
+            </div>
+            <label class="switch" aria-label="Enable prepayment simulator">
+              <input type="checkbox" id="prepayToggle" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="prepay-fields" id="prepayFields" hidden>
+            <div class="prepay-grid">
+              <div class="mini-field">
+                <label for="extraMonthlyInput">Extra Monthly EMI</label>
+                <div class="input-box">
+                  <span class="prefix curr-sym">₹</span>
+                  <input type="number" id="extraMonthlyInput" min="0" step="500" value="5000" />
+                </div>
+              </div>
+              <div class="mini-field">
+                <label for="lumpSumInput">Annual Lump Sum</label>
+                <div class="input-box">
+                  <span class="prefix curr-sym">₹</span>
+                  <input type="number" id="lumpSumInput" min="0" step="5000" value="0" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Results & Visuals -->
+      <section class="card result-card" aria-label="EMI calculation results">
+        <div class="emi-hero">
+          <div class="emi-main">
+            <span class="eyebrow">Monthly EMI</span>
+            <div class="emi-amount" id="emiDisplay">₹30,374</div>
+            <p class="emi-sub" id="emiSubtext">For 240 months at 8.50% p.a.</p>
+          </div>
+          <div class="savings-badge" id="savingsBadge" hidden>
+            <span class="badge-label">Prepayment Savings</span>
+            <strong id="interestSavedDisplay">₹0 saved</strong>
+            <span id="tenureSavedDisplay">0 months faster</span>
+          </div>
+        </div>
+
+        <!-- Summary Metrics -->
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-dot dot-principal"></span>
+            <div>
+              <span class="metric-label">Principal Amount</span>
+              <strong class="metric-value" id="principalDisplay">₹35,00,000</strong>
+            </div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-dot dot-interest"></span>
+            <div>
+              <span class="metric-label">Total Interest</span>
+              <strong class="metric-value" id="interestDisplay">₹37,89,715</strong>
+            </div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-dot dot-total"></span>
+            <div>
+              <span class="metric-label">Total Payable</span>
+              <strong class="metric-value" id="totalDisplay">₹72,89,715</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Area -->
+        <div class="charts-row">
+          <!-- Donut Chart -->
+          <div class="donut-panel">
+            <div class="donut-wrapper">
+              <svg viewBox="0 0 180 180" class="donut-svg" aria-label="Principal vs Interest chart">
+                <circle class="donut-track" cx="90" cy="90" r="68" />
+                <circle class="donut-principal" id="donutPrincipal" cx="90" cy="90" r="68" />
+                <circle class="donut-interest" id="donutInterest" cx="90" cy="90" r="68" />
+              </svg>
+              <div class="donut-center">
+                <span class="donut-pct" id="interestRatioDisplay">52%</span>
+                <span class="donut-caption">Interest Share</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-swatch swatch-principal"></i> Principal (<strong id="principalPct">48%</strong>)</span>
+              <span><i class="legend-swatch swatch-interest"></i> Interest (<strong id="interestPct">52%</strong>)</span>
+            </div>
+          </div>
+
+          <!-- Yearly Stacked Bar Chart -->
+          <div class="bar-panel">
+            <div class="bar-header">
+              <h3>Yearly Payment Split</h3>
+              <span class="bar-caption" id="barReadout">Hover a bar for yearly details</span>
+            </div>
+            <div class="bar-chart" id="yearlyBarChart" role="img" aria-label="Yearly principal and interest breakdown"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Amortization Schedule Section -->
+    <section class="card schedule-card" aria-label="Amortization schedule">
+      <div class="schedule-header">
+        <div>
+          <h2>Amortization Schedule</h2>
+          <p>Year-by-year and month-by-month repayment breakdown</p>
+        </div>
+        <div class="schedule-actions">
+          <label class="start-month-field" for="startMonthInput">
+            <span>Start</span>
+            <input type="month" id="startMonthInput" />
+          </label>
+          <div class="view-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-view="yearly" role="tab" aria-selected="true">Yearly</button>
+            <button type="button" class="tab-btn" data-view="monthly" role="tab" aria-selected="false">Monthly</button>
+          </div>
+          <button type="button" id="exportCsvBtn" class="secondary-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th id="periodColHeader">Year</th>
+              <th>Principal Paid</th>
+              <th>Interest Paid</th>
+              <th id="prepayColHeader" hidden>Prepayment</th>
+              <th>Total Payment</th>
+              <th>Closing Balance</th>
+              <th>Loan Paid %</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Optional AdSense Slot (paste your AdSense <ins> unit inside .ad-slot when approved) -->
+    <!-- <div class="ad-slot" aria-label="Advertisement"></div> -->
+
+    <!-- Educational Guide & SEO Content (Supports AdSense Content Requirements) -->
+    <section class="card guide-card" aria-label="EMI calculation guide and frequently asked questions">
+      <div class="guide-grid">
+        <article class="guide-block">
+          <h2>How Does an EMI Calculator Work?</h2>
+          <p>
+            An <strong>Equated Monthly Installment (EMI)</strong> is the fixed monthly amount you pay toward a loan until it is fully repaid. Every monthly payment includes two components: repayment of the <strong>Principal</strong> (original borrowed amount) and the <strong>Interest</strong> charged on the reducing balance.
+          </p>
+          <div class="formula-box">
+            <span class="formula-label">Standard EMI Formula</span>
+            <code>EMI = [P × R × (1 + R)ⁿ] / [(1 + R)ⁿ − 1]</code>
+            <p class="formula-note">Where <strong>P</strong> = Loan Amount, <strong>R</strong> = Monthly Interest Rate (Annual Rate ÷ 12 ÷ 100), and <strong>n</strong> = Tenure in Months.</p>
+          </div>
+          <h3>How Smart Prepayments Save Lakhs in Interest</h3>
+          <p>
+            In the early years of a home or personal loan, a larger share of your EMI goes toward interest. Making even a small extra monthly payment or an annual lump-sum prepayment directly reduces your outstanding principal, which lowers future interest and shortens your loan tenure significantly.
+          </p>
+        </article>
+
+        <article class="guide-block">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What is a reducing balance interest rate?</summary>
+              <p>In a reducing balance loan, interest every month is calculated only on the remaining principal rather than the original loan amount. As your principal drops each month, your interest portion decreases too.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is a shorter tenure better than a longer tenure?</summary>
+              <p>A shorter tenure gives you a higher monthly EMI but saves a substantial amount on total interest. A longer tenure lowers monthly EMI pressure but increases total interest payable.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does prepayment affect my EMI schedule?</summary>
+              <p>Extra payments go 100% toward principal reduction. Using the Smart Prepayment Simulator above, you can see exact interest saved and how many months earlier your loan closes.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I use this calculator for Home, Car, and Personal loans?</summary>
+              <p>Yes. Click any preset at the top or enter your own loan amount, annual interest rate, and tenure in years or months to calculate exact EMIs and export your schedule as CSV or PDF.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are bank processing fees or taxes included in EMI?</summary>
+              <p>No. Standard EMI calculations cover principal and interest only. One-time bank processing fees, GST, or insurance charges are separate from the monthly EMI.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <strong>FinPulse EMI</strong>
+        <span>Free online EMI, prepayment &amp; amortization planner.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

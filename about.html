@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — FinPulse EMI Calculator</title>
+  <meta name="description" content="Learn about FinPulse EMI Calculator, our mission to simplify loan planning, prepayment analysis, and amortization schedules." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M6 16L10 11.5L13 14L18 8' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="index.html" class="back-link">← Back to EMI Calculator</a>
+    </header>
+
+    <main class="card static-card">
+      <h1>About FinPulse EMI</h1>
+      <p class="static-meta">Simple, transparent loan planning for everyone.</p>
+
+      <p>
+        <strong>FinPulse EMI</strong> is a free online financial utility designed to help borrowers clearly understand their monthly loan commitments before signing a loan agreement. Whether you are planning a Home Loan, Car Loan, Personal Loan, or Education Loan, our calculator gives instant clarity on monthly EMIs, total interest cost, and repayment timelines.
+      </p>
+
+      <h2>What We Offer</h2>
+      <ul>
+        <li><strong>Instant EMI Calculations:</strong> Accurate reducing-balance EMI figures across INR, USD, and EUR currencies.</li>
+        <li><strong>Smart Prepayment Simulator:</strong> Test how extra monthly payments or annual lump sums reduce your interest burden and shorten your loan tenure.</li>
+        <li><strong>Visual Breakdowns:</strong> Interactive donut and yearly stacked bar charts showing principal vs. interest split over time.</li>
+        <li><strong>Export &amp; Print Reports:</strong> Download your yearly or monthly amortization schedule as a CSV spreadsheet or print a clean PDF summary.</li>
+      </ul>
+
+      <h2>Privacy-First Design</h2>
+      <p>
+        All loan calculations happen directly inside your browser. We do not collect, store, or transmit the loan amounts, interest rates, or personal financial figures you enter into the calculator.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <strong>FinPulse EMI</strong>
+        <span>Free online EMI, prepayment &amp; amortization planner.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Calculator</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    try {
+      const saved = localStorage.getItem("finpulse-theme");
+      if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+    } catch {}
+  </script>
+</body>
+</html>
