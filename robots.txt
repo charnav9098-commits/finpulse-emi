@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace with your real domain before publishing
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://charnav9098-commits.github.io/finpulse-emi/sitemap.xml
