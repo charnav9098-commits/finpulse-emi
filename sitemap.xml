@@ -2,22 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://charnav9098-commits.github.io/finpulse-emi/</loc>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://charnav9098-commits.github.io/finpulse-emi/about.html</loc>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://charnav9098-commits.github.io/finpulse-emi/contact.html</loc>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://charnav9098-commits.github.io/finpulse-emi/privacy-policy.html</loc>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://charnav9098-commits.github.io/finpulse-emi/disclaimer.html</loc>
-    <priority>0.5</priority>
   </url>
 </urlset>
